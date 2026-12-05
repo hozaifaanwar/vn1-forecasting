@@ -562,8 +562,11 @@ Part of the roadmap; introduce when conceptually relevant.
 Learner: finish Lesson 2 in `learn/02_benchmarks.ipynb`: fill markdown cell 6 (did
 the prediction hold; which way ma4's bias goes and why; why snaive is worst) and add
 the "because ..." line to the prediction cell, marked "(reason added after seeing
-results)". Then Lesson 3 (backtest over many origins + leakage test). The plan
-after that (Lessons 3 and 12, skills, VN2 blind attempt with sealed winners'
+results)". Then Lesson 3 (backtest over many origins + leakage test). Safety stock
+and order quantity moved to VN2 (2026-12-05). Open decision for the learner: learn
+LightGBM + Tweedie (Lessons 6–7) inside VN1 now (option C, recommended: D018 shows
+Tweedie is the dominant ingredient), keep all of 4–11 for VN2 (A), or replay all of
+4–11 (B). The plan after that (Lessons 3 and 12, skills, VN2 blind attempt with sealed winners'
 files, MVP) is in CLAUDE.md "Current plan". Still open from before: notes on
 D016–D017 (three changes 0.66 → 0.46; why 0.4582 is not a competition win).
 Further VN1 tuning is off-limits for claims (contaminated).
