@@ -459,6 +459,19 @@ load with `set_index` + `to_datetime`, Phase 0 (170 weeks) + Phase 1 (13) =
 D015: its January multiplier averaged per-series ratios (1.01) instead of
 total ÷ total (~0.87). Concepts explained: ablation, AMSI, Tweedie.
 
+### Covered (learn/ course, 2026-11-15 → 12-05)
+Lesson 1 Step 3 done (first sale, silent series, silence length). Lesson 2
+(`02_benchmarks.ipynb`, code written by the learner with fixes): `benchmarks(Y, o)`
+for naive, ma4/13/52 and snaive; tiny test (values 1..60) passes. Jan 2023 origin
+(2022-12-26): naive 0.620 (bias +1.6%), ma13 0.657, ma52 0.784 (−17.3%), ma4 0.934
+(+17.5%, December peak weeks in the average), snaive 1.029 (−27.5%, business grew
+~38% year on year). Phase 2 naive = 0.50697, matches the official number (code
+check only, D016). Concepts: `[o]` / `keepdims` keep a column, slice end excluded
+(`o+1`), loop variable used outside its loop (silent bug), ensemble weights belong
+to the team of models, differences below ~0.005 are seed noise, ways to check code
+without a holdout (tiny test, asserts, second implementation, leakage test).
+Animated lesson page: `learn/lesson02_animated.html`.
+
 ### Covered (Session 6)
 Forecast combination (equal-weight averaging, and why fixed weights are
 preferred to weights fitted on the same validation origins); pre-
@@ -546,10 +559,10 @@ Part of the roadmap; introduce when conceptually relevant.
 ---
 
 ## Single next action
-Learner: run Lesson 1 Step 3 from `learn/lesson01_step3.md` (merged Claude + Codex
-code, tested) in `learn/01_eda.ipynb`: tiny practice, 3a first sale, 3b silent series.
-Write the three predictions first, then save and ask for review. Also fix the Step 2
-tiny-test comment (y = 10.0, not 5.0). Then Lesson 2 (benchmark ladder). The plan
+Learner: finish Lesson 2 in `learn/02_benchmarks.ipynb`: fill markdown cell 6 (did
+the prediction hold; which way ma4's bias goes and why; why snaive is worst) and add
+the "because ..." line to the prediction cell, marked "(reason added after seeing
+results)". Then Lesson 3 (backtest over many origins + leakage test). The plan
 after that (Lessons 3 and 12, skills, VN2 blind attempt with sealed winners'
 files, MVP) is in CLAUDE.md "Current plan". Still open from before: notes on
 D016–D017 (three changes 0.66 → 0.46; why 0.4582 is not a competition win).

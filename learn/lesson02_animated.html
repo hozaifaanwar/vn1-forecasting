@@ -1,0 +1,348 @@
+<title>Benchmark Ladder Lesson</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a lesson "player" — spreadsheet-style matrix on the left, code + narration on the right, transport bar below; a playground underneath. */
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --fg:#17202b; --muted:#5a6575; --line:#d8dee7;
+  --sel:#2357d6; --sel-bg:#dce6ff; --fc:#a8540a; --fc-bg:#fcefd9; --future:#eceff3; --warn:#b42318; --ok:#1f7a4d;
+  --code-bg:#eef1f6;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f141b; --surface:#161d27; --fg:#e5eaf1; --muted:#9ba7b7; --line:#2b3544;
+  --sel:#83a9ff; --sel-bg:#1e2f55; --fc:#f2ab4e; --fc-bg:#3b2b13; --future:#1c232e; --warn:#ff8f85; --ok:#5fd19a;
+  --code-bg:#1b2330; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141b; --surface:#161d27; --fg:#e5eaf1; --muted:#9ba7b7; --line:#2b3544;
+  --sel:#83a9ff; --sel-bg:#1e2f55; --fc:#f2ab4e; --fc-bg:#3b2b13; --future:#1c232e; --warn:#ff8f85; --ok:#5fd19a;
+  --code-bg:#1b2330; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55}
+.wrap{max-width:1100px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--sans);text-wrap:balance;margin:0}
+h1{font-size:1.75rem;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.25rem;font-weight:600}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header p{margin:.4rem 0 0;color:var(--muted);max-width:65ch}
+code,.mono{font-family:var(--mono)}
+.player{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0}
+.stage>div{padding:20px;min-width:0}
+.left{border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.right{display:flex;flex-direction:column;gap:14px}
+@media (max-width:760px){.stage{grid-template-columns:1fr}.left{border-right:0;border-bottom:1px solid var(--line)}}
+.scroll{overflow-x:auto}
+table.m{border-collapse:separate;border-spacing:3px;font-family:var(--mono);font-variant-numeric:tabular-nums;margin:0 auto}
+table.m th{font-weight:400;color:var(--muted);font-size:.75rem;padding:2px 4px}
+table.m th.rl{text-align:right;font-family:var(--sans);font-size:.8rem;padding-right:8px;white-space:nowrap}
+table.m td{width:44px;height:40px;text-align:center;border-radius:5px;background:var(--surface);border:1px solid var(--line);position:relative;font-size:.95rem;transition:background .35s,border-color .35s,color .35s;transition-delay:var(--d,0s)}
+table.m td.future{background:var(--future);color:var(--muted)}
+table.m td.sel{background:var(--sel-bg);border-color:var(--sel);color:var(--fg);font-weight:600}
+table.m td.fc{background:var(--fc-bg);border-color:var(--fc);color:var(--fc);font-weight:600}
+table.m td .act{position:absolute;right:3px;bottom:1px;font-size:.6rem;color:var(--muted);font-weight:400}
+table.m th.o{color:var(--sel);font-weight:600}
+table.m tfoot td{border:0;background:none;height:auto;font-size:.68rem;color:var(--muted);font-family:var(--sans);line-height:1.2;vertical-align:top}
+table.m tfoot td.mk{color:var(--sel);font-weight:600}
+table.m tfoot td.mk.x{color:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:.75rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;border:1px solid var(--line);display:inline-block}
+.sw.k{background:var(--surface)}.sw.f{background:var(--future)}.sw.s{background:var(--sel-bg);border-color:var(--sel)}.sw.c{background:var(--fc-bg);border-color:var(--fc)}
+.result{display:flex;flex-direction:column;align-items:center;gap:6px}
+.result .lbl{font-size:.75rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.arr{display:inline-flex;align-items:stretch;gap:6px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.br{width:7px;border:2px solid var(--fg);border-radius:3px}
+.br.l{border-right:0}.br.r{border-left:0}
+.arr .grid{display:grid;gap:4px 14px;padding:4px 0}
+.arr .grid div{text-align:right;min-width:2.2ch}
+.shape{font-family:var(--mono);font-size:.8rem;padding:2px 8px;border-radius:999px;background:var(--code-bg);color:var(--fg)}
+.shape b{color:var(--sel)}
+.step-no{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.title{font-size:1.15rem;font-weight:600;margin:2px 0 0}
+pre.code{margin:0;background:var(--code-bg);border-radius:8px;padding:12px 14px;font-family:var(--mono);font-size:.88rem;overflow-x:auto;white-space:pre;line-height:1.5}
+pre.code .hl{color:var(--sel);font-weight:600}
+pre.code .cm{color:var(--muted)}
+.narr{max-width:65ch}
+.narr p{margin:0 0 .6em}
+.narr table{border-collapse:collapse;font-size:.85rem;margin:.4em 0}
+.narr td,.narr th{border-bottom:1px solid var(--line);padding:4px 10px 4px 0;text-align:left}
+.narr code{background:var(--code-bg);padding:0 4px;border-radius:4px;font-size:.85em}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
+button{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:7px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--sel)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+button.primary{background:var(--sel);border-color:var(--sel);color:var(--surface)}
+button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.dots button{width:12px;height:12px;padding:0;border-radius:50%;background:var(--future)}
+.dots button.on{background:var(--sel);border-color:var(--sel)}
+.progress{height:3px;background:var(--future)}
+.progress div{height:100%;width:0;background:var(--sel)}
+.pg{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 18px}
+.ctrls label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted);font-weight:500}
+.ctrls label span.v{font-family:var(--mono);color:var(--fg)}
+select,input[type=range]{font:inherit;width:100%}
+select{padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+input[type=range]{accent-color:var(--sel)}
+.pgout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.pgout{grid-template-columns:1fr}}
+.msg{font-size:.88rem;padding:10px 12px;border-radius:8px;background:var(--code-bg)}
+.msg.warn{color:var(--warn);border:1px solid var(--warn);background:transparent}
+.score{font-family:var(--mono);font-size:.9rem}
+.task{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.task ol{margin:.5em 0 0;padding-left:1.2em}
+.task li{margin:.3em 0}
+@media (prefers-reduced-motion: reduce){table.m td{transition:none}.progress div{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">VN1 learn course · Lesson 2 · Step 2</div>
+    <h1>Benchmark ladder: slice, repeat, forecast</h1>
+    <p>Tiny matrix-e naive, ma4 ar snaive kivabe kaj kore, step by step. ▶ Play chaple nijei egobe, othoba Next / ← → key diye nijer gotite dekho. Niche Playground-e nijei o, k, h bodle dekho.</p>
+  </header>
+
+  <section class="player" aria-label="Lesson player">
+    <div class="progress"><div id="prog"></div></div>
+    <div class="stage">
+      <div class="left">
+        <div class="scroll"><table class="m" id="mat"></table></div>
+        <div class="legend">
+          <span><i class="sw k"></i>jana week (≤ o)</span>
+          <span><i class="sw f"></i>future (lukano)</span>
+          <span><i class="sw s"></i>select kora</span>
+          <span><i class="sw c"></i>forecast</span>
+        </div>
+        <div class="result" id="res"></div>
+      </div>
+      <div class="right">
+        <div><span class="step-no" id="sno"></span><h2 class="title" id="stitle"></h2></div>
+        <pre class="code" id="scode"></pre>
+        <div class="narr" id="snarr"></div>
+      </div>
+    </div>
+    <div class="bar">
+      <button id="prev" aria-label="Previous step">← Prev</button>
+      <button id="play" class="primary" aria-label="Play">▶ Play</button>
+      <button id="next" aria-label="Next step">Next →</button>
+      <div class="dots" id="dots" aria-label="Steps"></div>
+    </div>
+  </section>
+
+  <section class="pg" aria-label="Playground">
+    <div>
+      <div class="eyebrow">Playground</div>
+      <h2>Nije bodle dekho</h2>
+    </div>
+    <div class="ctrls">
+      <label for="pm">Model
+        <select id="pm"><option value="naive">naive</option><option value="ma" selected>ma k</option><option value="snaive">snaive</option></select>
+      </label>
+      <label for="po">origin o = <span class="v" id="vo"></span><input type="range" id="po" min="0" max="6" value="5"></label>
+      <label for="ph">h (koto week samne) = <span class="v" id="vh"></span><input type="range" id="ph" min="1" max="2" value="2"></label>
+      <label for="pk" id="lk">k (koto week average) = <span class="v" id="vk"></span><input type="range" id="pk" min="1" max="8" value="4"></label>
+      <label for="ps" id="ls">season = <span class="v" id="vs"></span><input type="range" id="ps" min="1" max="6" value="4"></label>
+    </div>
+    <div class="pgout">
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+        <div class="scroll"><table class="m" id="pmat"></table></div>
+        <div class="result" id="pres"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+        <pre class="code" id="pcode"></pre>
+        <div id="pmsg"></div>
+        <div class="score" id="pscore"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="task">
+    <div class="eyebrow">Ekhon tomar kaj</div>
+    <h2>Notebook-e Step 3</h2>
+    <ol>
+      <li><code>learn/02_benchmarks.ipynb</code>-e <code>benchmarks(Y, o)</code>-er 3ta TODO nije likho. <code>tiny</code> → <code>Y</code>, <code>h</code> → <code>H</code>, season 4 → 52.</li>
+      <li>Handout-er tiny test (value 1…60, origin 55) diye check koro: naive 56, ma4 54.5, ma13 50, ma52 30.5, snaive 5 6 7.</li>
+      <li>Step 4 run korar <b>age</b> prediction markdown cell likho: Jan 2023-e naive na ma4?</li>
+    </ol>
+  </section>
+</div>
+
+<script>
+const T=[[1,2,3,4,5,6,7,8],[0,0,5,5,0,5,5,0]];
+const ROWS=["SKU A","SKU B"];
+const fmt=v=>{const r=Math.round(v*100)/100;return String(r)};
+const range=(a,b)=>Array.from({length:Math.max(0,b-a)},(_,i)=>a+i);
+const take=(cols)=>T.map(r=>cols.map(c=>r[c]));
+const mean=(m)=>m.map(r=>r.reduce((s,x)=>s+x,0)/r.length);
+const rep=(col,h)=>col.map(v=>Array(h).fill(v));
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+function arrHTML(a,label,shape){
+  const is2=Array.isArray(a[0]);
+  const rows=is2?a:[a];
+  const nc=rows[0].length;
+  const cells=rows.flat().map(v=>`<div>${fmt(v)}</div>`).join("");
+  const inner=is2
+    ? `<span class="br l"></span><span class="grid" style="grid-template-columns:repeat(${nc},auto)">${cells}</span><span class="br r"></span>`
+    : `<span class="br l"></span><span class="grid" style="grid-template-columns:repeat(${nc},auto)">${cells}</span><span class="br r"></span>`;
+  return `<div class="lbl">${label}</div><div class="arr">${inner}</div><span class="shape">shape <b>${shape}</b>${is2?"  · 2D":"  · 1D"}</span>`;
+}
+
+function matHTML({o,sel=[],fc=null,marks={},animate=true}){
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let h=`<thead><tr><th></th>${T[0].map((_,c)=>`<th class="${c===o?"o":""}">${c}${c===o?" = o":""}</th>`).join("")}</tr></thead><tbody>`;
+  T.forEach((r,i)=>{
+    h+=`<tr><th class="rl">${ROWS[i]}</th>`;
+    r.forEach((v,c)=>{
+      const cls=[];let txt=v,extra="";
+      if(c>o) cls.push("future");
+      const si=sel.indexOf(c);
+      if(si>=0) cls.push("sel");
+      if(fc&&fc.cols.includes(c)){cls.push("fc");txt=fmt(fc.vals[i][fc.cols.indexOf(c)]);extra=`<span class="act">${v}</span>`}
+      const d=(si>=0&&animate&&!reduce)?`style="--d:${(si*0.25).toFixed(2)}s"`:"";
+      h+=`<td class="${cls.join(" ")}" ${d}>${txt}${extra}</td>`;
+    });
+    h+="</tr>";
+  });
+  h+=`</tbody><tfoot><tr><td></td>${T[0].map((_,c)=>{const m=marks[c];return `<td class="${m?("mk"+(m.x?" x":"")):""}">${m?m.t:""}</td>`}).join("")}</tr></tfoot>`;
+  return h;
+}
+
+const S=[
+ {t:"Matrix-ta ki?",o:5,sel:[],code:`tiny = np.array([[1, 2, 3, 4, 5, 6, 7, 8],
+                 [0, 0, 5, 5, 0, 5, 5, 0]])
+o = 5   # origin: shesh jana week
+h = 2   # koto week samne forecast`,
+  narr:`<p><b>Row</b> = ekta series (SKU), <b>column</b> = ekta week. Real data-y <code>Y</code> thik eirokom, shudhu 15053 row × 183 column.</p><p><b>o = 5</b> mane column 5 porjonto sales amra jani. Column 6, 7 future: forecast korte hobe, tai dhushor.</p><p>Index 0 theke shuru: 8ta column = index 0…7.</p>`,
+  res:null},
+ {t:"tiny[:, o] → 1D",o:5,sel:[5],code:`tiny[:, o]       # → [6, 5]`,
+  narr:`<p><code>:</code> = shob row, <code>o</code> = column 5. Result <b>1D</b>: ekta flat list, shape <code>(2,)</code>.</p><p>Shomossa: eta ar "column" na. Pore eke dane chhoriye (repeat) dite chaile axis 1 nei.</p>`,
+  res:()=>arrHTML(T.map(r=>r[5]),"result","(2,)")},
+ {t:"tiny[:, [o]] → column",o:5,sel:[5],code:`tiny[:, [o]]     # → [[6],
+                 #    [5]]`,
+  narr:`<p><code>[o]</code> = <b>list</b> of column. List diye select korle numpy column-er shape rekhe dey: <code>(2, 1)</code>.</p><p>Mone rakho: <b>o</b> → 1D, <b>[o]</b> → column. Step 2-er (a) proshno-r uttor eta-i.</p>`,
+  res:()=>arrHTML(T.map(r=>[r[5]]),"result","(2, 1)")},
+ {t:"naive = gato week repeat",o:5,sel:[5],fc:{cols:[6,7],vals:rep([6,5],2)},code:`np.repeat(tiny[:, [o]], h, axis=1)
+# → [[6, 6],
+#    [5, 5]]`,
+  narr:`<p><code>np.repeat(..., h, axis=1)</code>: column-ta <b>dane</b> h bar copy.</p><p>Forecast column 6, 7-e boshlo (komla). Cell-er kone chhoto number = asol sales. SKU A: forecast 6, asol 7, 8. SKU B: forecast 5, asol 5, 0.</p>`,
+  res:()=>arrHTML(rep([6,5],2),"naive forecast","(2, 2)")},
+ {t:"Slice: o-3 : o+1 → 2:6",o:5,sel:[2,3,4,5],marks:{2:{t:"start o-3"},5:{t:"o"},6:{t:"o+1 = 6 baad",x:1}},code:`tiny[:, o-3:o+1]     # = tiny[:, 2:6]
+# → [[3, 4, 5, 6],
+#    [5, 5, 0, 5]]`,
+  narr:`<p>ma4 chay <b>gato 4 week</b>: column 2, 3, 4, 5.</p><p>Slice <code>a:b</code>-e <b>b baad pore</b>. Tai "o porjonto" likhte <code>o+1</code>. Shuru <code>o-3</code>: 5 theke 3 pichhone gele 4ta column.</p>`,
+  res:()=>arrHTML(take([2,3,4,5]),"result","(2, 4)")},
+ {t:".mean(axis=1) → 1D",o:5,sel:[2,3,4,5],code:`tiny[:, o-3:o+1].mean(axis=1)
+# → [4.5, 3.75]`,
+  narr:`<p><code>axis=1</code> = dane-bame (week-er dike) average. Protita row-er jonno ekta number:</p><table><tr><td>SKU A</td><td class="mono">(3+4+5+6)/4 = 4.5</td></tr><tr><td>SKU B</td><td class="mono">(5+5+0+5)/4 = 3.75</td></tr></table><p>Kintu result abar <b>1D</b> <code>(2,)</code>: mean axis-ta "kheye felechhe".</p>`,
+  res:()=>arrHTML(mean(take([2,3,4,5])),"result","(2,)")},
+ {t:"keepdims=True → column",o:5,sel:[2,3,4,5],code:`tiny[:, o-3:o+1].mean(axis=1, keepdims=True)
+# → [[4.5 ],
+#    [3.75]]`,
+  narr:`<p><code>keepdims=True</code>: axis-ta size 1 kore rekhe dey. Number eki, shudhu shape <code>(2, 1)</code>: column.</p><p>Eta <code>[o]</code>-er moto-i kaj: column shape bachiye rakha, jate porer <code>repeat</code> chole.</p>`,
+  res:()=>arrHTML(mean(take([2,3,4,5])).map(v=>[v]),"result","(2, 1)")},
+ {t:"ma4 forecast",o:5,sel:[2,3,4,5],fc:{cols:[6,7],vals:rep([4.5,3.75],2)},code:`m = tiny[:, o-3:o+1].mean(axis=1, keepdims=True)
+np.repeat(m, h, axis=1)
+# → [[4.5 , 4.5 ],
+#    [3.75, 3.75]]`,
+  narr:`<p>Average column-ke h bar repeat = ma4 forecast.</p><p>Naive-er sathe tulona: SKU A-te trend upore uthchhe (7, 8), tai ma4 (4.5) naive (6)-er cheye beshi pichhone. Average <b>purono week-o tane</b>, tai trend-e dhire react kore.</p>`,
+  res:()=>arrHTML(rep([4.5,3.75],2),"ma4 forecast","(2, 2)")},
+ {t:"General form: gato k week",o:5,sel:[2,3,4,5],code:`Y[:, o+1-k : o+1]     # gato k week
+
+# k = 4  →  o-3 : o+1   (tiny: 2:6)
+# k = 13 →  real Y-e   gato 13 week
+# k = 52 →  real Y-e   gato 52 week`,
+  narr:`<p><code>o-3</code> asole <code>o+1-4</code>. Ei general form-e k bodlalei ma13, ma52 paoa jay.</p><table><tr><th>k</th><th>Real Y, o = 182</th></tr><tr><td>4</td><td class="mono">179 : 183</td></tr><tr><td>13</td><td class="mono">170 : 183</td></tr><tr><td>52</td><td class="mono">131 : 183</td></tr></table><p>Step 3-er TODO 2 ei line diye-i shuru hobe. Baki tumi likhbe.</p>`,
+  res:()=>arrHTML(take([2,3,4,5]),"k = 4 hole","(2, 4)")},
+ {t:"snaive: ek season ager oi week",o:5,sel:[2,3],fc:{cols:[6,7],vals:take([2,3])},marks:{2:{t:"→ col 6"},3:{t:"→ col 7"}},code:`season = 4
+tiny[:, o+1-4 : o+1-4+h]     # = tiny[:, 2:4]
+# → [[3, 4],
+#    [5, 5]]`,
+  narr:`<p>Forecast korchhi column 6, 7. Season 4 hole, ek season age = column <b>2, 3</b>. "Gato season-er ei week-e jotota, ebar-o totota."</p><p>Real data-y season = <b>52</b> (ek bochor). Step 3-er TODO 3-e shudhu 4 → 52, h → H.</p>`,
+  res:()=>arrHTML(take([2,3]),"snaive forecast","(2, 2)")},
+ {t:"Tiny theke real data",o:5,sel:[],code:`tiny  →  Y       # (2, 8)  →  (15053, 183)
+h     →  H       # 2       →  13
+4     →  52      # season = ek bochor
+
+# baki shob eki: [o], keepdims, repeat, o+1-k`,
+  narr:`<p>Tiny-te ja shikhle, real data-y <b>huhu eki code</b>. Shudhu 3ta jinish bodlay.</p><p>Vectorized: ekta line-e 15053 series-er forecast eksathe, kono loop nei. Eta-i professional numpy.</p><p>Ebar notebook-e Step 3: <code>benchmarks(Y, o)</code>. Niche Playground-e aage ektu khela kore nao.</p>`,
+  res:null},
+];
+
+let i=0,timer=null,t0=0;
+const DUR=9000;
+const $=id=>document.getElementById(id);
+function hlCode(c){return esc(c).replace(/(#.*)$/gm,'<span class="cm">$1</span>')}
+function show(n,anim=true){
+  i=Math.max(0,Math.min(S.length-1,n));
+  const s=S[i];
+  $("mat").innerHTML=matHTML({o:s.o,sel:[],fc:null,marks:s.marks||{}});
+  // two-phase render so the highlight animates in
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{$("mat").innerHTML=matHTML({o:s.o,sel:s.sel,fc:s.fc||null,marks:s.marks||{},animate:anim})}));
+  $("res").innerHTML=s.res?s.res():"";
+  $("sno").textContent=`Step ${i+1} / ${S.length}`;
+  $("stitle").textContent=s.t;
+  $("scode").innerHTML=hlCode(s.code);
+  $("snarr").innerHTML=s.narr;
+  $("prev").disabled=i===0;$("next").disabled=i===S.length-1;
+  [...$("dots").children].forEach((b,k)=>b.classList.toggle("on",k===i));
+  try{localStorage.setItem("l2step",i)}catch(e){}
+}
+S.forEach((s,k)=>{const b=document.createElement("button");b.setAttribute("aria-label",`Step ${k+1}: ${s.t}`);b.onclick=()=>{stop();show(k)};$("dots").appendChild(b)});
+function tick(){
+  const p=Math.min(1,(performance.now()-t0)/DUR);
+  $("prog").style.width=(((i+p)/S.length)*100)+"%";
+  if(p>=1){ if(i<S.length-1){show(i+1);t0=performance.now()} else {stop();return} }
+  timer=requestAnimationFrame(tick);
+}
+function play(){ if(i===S.length-1) show(0); t0=performance.now(); $("play").textContent="❚❚ Pause"; $("play").setAttribute("aria-label","Pause"); timer=requestAnimationFrame(tick)}
+function stop(){ if(timer) cancelAnimationFrame(timer); timer=null; $("play").textContent="▶ Play"; $("play").setAttribute("aria-label","Play"); $("prog").style.width=((i+1)/S.length*100)+"%"}
+$("play").onclick=()=>timer?stop():play();
+$("prev").onclick=()=>{stop();show(i-1)};
+$("next").onclick=()=>{stop();show(i+1)};
+document.addEventListener("keydown",e=>{if(e.target.closest("input,select"))return;if(e.key==="ArrowRight"){stop();show(i+1)}if(e.key==="ArrowLeft"){stop();show(i-1)}});
+let start=0;try{start=+localStorage.getItem("l2step")||0}catch(e){}
+show(start,false);$("prog").style.width=((i+1)/S.length*100)+"%";
+
+// ---------- Playground ----------
+function vn1(actual,fc){let a=0,b=0,s=0;actual.forEach((r,x)=>r.forEach((v,y)=>{const e=fc[x][y]-v;a+=Math.abs(e);b+=e;s+=v}));return s?(a+Math.abs(b))/s:NaN}
+function pg(){
+  const m=$("pm").value,o=+$("po").value;
+  const ph=$("ph");ph.max=7-o;if(+ph.value>7-o)ph.value=7-o;const h=+ph.value;
+  const k=+$("pk").value,s=+$("ps").value;
+  $("vo").textContent=o;$("vh").textContent=h;$("vk").textContent=k;$("vs").textContent=s;
+  $("lk").hidden=m!=="ma";$("ls").hidden=m!=="snaive";
+  const fcols=range(o+1,o+1+h);
+  let sel=[],code="",msg="",warn=false,fc=null,res="";
+  if(m==="naive"){
+    sel=[o];code=`np.repeat(tiny[:, [${o}]], ${h}, axis=1)`;
+    fc=rep(T.map(r=>r[o]),h);
+    msg="Shudhu shesh jana week dekhe. Trend ba season kichhui jane na, kintu shobcheye taja tottho.";
+  }else if(m==="ma"){
+    const a=o+1-k;
+    code=`m = tiny[:, ${o}+1-${k} : ${o}+1].mean(axis=1, keepdims=True)   # tiny[:, ${a}:${o+1}]\nnp.repeat(m, ${h}, axis=1)`;
+    if(a<0){warn=true;msg=`o+1-k = ${a}, negative! Numpy negative index-ke "pichhon theke" pore, tai slice bhul column dhorbe ba khali hobe. Ei SKU-r k = ${k} week history nei. Real data-y ma52-er jonno origin-e kom-se-kom 52 week lagbe.`}
+    else{sel=range(a,o+1);const mm=mean(take(sel));fc=rep(mm,h);msg=k===1?"k = 1 hole ma1 = naive. Mile kina dekho!":`Gato ${k} week-er average. k boro = beshi smooth, kintu trend-e dhire react.`}
+  }else{
+    const a=o+1-s,b=a+h;
+    code=`tiny[:, ${o}+1-${s} : ${o}+1-${s}+${h}]   # tiny[:, ${a}:${b}]`;
+    if(a<0){warn=true;msg=`o+1-season = ${a}, negative! Ek season ager data nei.`}
+    else if(b>o+1){warn=true;sel=range(a,b);msg=`h (${h}) > season (${s}): slice o-r pore jacchhe (column ${o+1}+), mane forecast banate <b>future</b> sales lagchhe. Eta leakage! Real data-y H = 13 < 52, tai shomossa nei.`}
+    else{sel=range(a,b);fc=take(sel);msg=`Forecast column ${fcols.join(", ")} ← ek season ager column ${sel.join(", ")}.`}
+  }
+  $("pmat").innerHTML=matHTML({o,sel,fc:fc?{cols:fcols,vals:fc}:null,animate:false});
+  $("pcode").innerHTML=hlCode(code);
+  $("pmsg").innerHTML=`<div class="msg${warn?" warn":""}">${msg}</div>`;
+  if(fc){
+    $("pres").innerHTML=arrHTML(fc,"forecast",`(2, ${h})`);
+    const act=T.map(r=>fcols.map(c=>r[c]));
+    const sc=vn1(act,fc);
+    $("pscore").innerHTML=`Asol: ${act.map(r=>"["+r.join(", ")+"]").join(" ")}<br>VN1 score = <b>${isNaN(sc)?"—":sc.toFixed(3)}</b> <span style="color:var(--muted)">(kom = bhalo; Lesson 0-er metric)</span>`;
+  }else{$("pres").innerHTML="";$("pscore").innerHTML=""}
+}
+["pm","po","ph","pk","ps"].forEach(id=>$(id).addEventListener("input",pg));
+pg();
+</script>
