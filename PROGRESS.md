@@ -559,7 +559,13 @@ Part of the roadmap; introduce when conceptually relevant.
 ---
 
 ## Single next action
-Learner: finish Lesson 2 in `learn/02_benchmarks.ipynb`: fill markdown cell 6 (did
+Learner (2026-12-18): Lesson 3 Step 3 in `learn/03_backtest.ipynb` - replace the two
+`____` blanks (line 7 `actual = Y[:, o+1:o+1+H]`, line 11 `vn1_score(actual, f)`),
+run, check naive at 2023-01-02 = 0.695, compare with the locked prediction (ma4).
+Then Steps 4-5 (weights, rank, leakage test). Schedule and format changed
+2026-12-18, see CLAUDE.md "Schedule and session format".
+
+Earlier, still open: finish Lesson 2 in `learn/02_benchmarks.ipynb`: fill markdown cell 6 (did
 the prediction hold; which way ma4's bias goes and why; why snaive is worst) and add
 the "because ..." line to the prediction cell, marked "(reason added after seeing
 results)". Then Lesson 3 (backtest over many origins + leakage test). Safety stock

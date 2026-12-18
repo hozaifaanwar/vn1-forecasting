@@ -37,6 +37,15 @@ The learner has a full-time job: plan on **~10 hours a week** (more when possibl
 
 From Phase 1 on, keep ~2 h/week for small paid jobs or free pilots: they become the production experience that client proposals ask for. Product repo: `D:\demandpilot` (separate git repo).
 
+## Schedule and session format (2026-12-18)
+
+The learner said they were studying irregularly, getting lost after gaps, and feeling like giving up. Agreed fixes:
+
+- **Fixed slots (Bangladesh time):** morning 8–9 AM and evening 7–8 PM. Treat these as the available slots; one focused 30 min in a slot counts as a good day. Missing a slot is fine, just pick up at the next one.
+- **Resume card first:** when the learner says "shuru" (or returns after a gap), start with 3 lines: where we are, today's one task, what "done" looks like. No re-reading needed on their side.
+- **Less blank-filling, more judgment:** give working code by default; the learner runs it, predicts, and interprets the result. Learner writes code only where the logic is the lesson (a slice, a metric), at most a line or two. If they are stuck twice on the same blank, give the answer with the reason.
+- **Small wins:** each session ends with one visible result (a table, a number, a check passed).
+
 ## Current plan (2026-11-15)
 
 1. `learn/` course, shortened: Lesson 0 metric (done) → 1 data + EDA (done) → 2 benchmark ladder (done, write-up open) → 3 backtest and leakage → 12 quantile forecast. **Safety stock and order quantity move to VN2 (Phase 2), decided 2026-12-05:** VN1 has no inventory data (no stock, lead time or cost), so a policy can be computed there but never scored; VN2 is expected to have that data (verify when it is downloaded). Lesson 12 may show the quantile → safety-stock link as a concept only. Lessons 4–11 (AMSI, Theta, LightGBM, Tweedie, dormancy, ensemble, pipeline, ablation) are paused and learned just-in-time during VN2.
