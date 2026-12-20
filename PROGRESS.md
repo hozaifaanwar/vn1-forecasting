@@ -559,11 +559,16 @@ Part of the roadmap; introduce when conceptually relevant.
 ---
 
 ## Single next action
-Learner (2026-12-18): Lesson 3 Step 3 in `learn/03_backtest.ipynb` - replace the two
-`____` blanks (line 7 `actual = Y[:, o+1:o+1+H]`, line 11 `vn1_score(actual, f)`),
-run, check naive at 2023-01-02 = 0.695, compare with the locked prediction (ma4).
-Then Steps 4-5 (weights, rank, leakage test). Schedule and format changed
-2026-12-18, see CLAUDE.md "Schedule and session format".
+Lesson 3 DONE (2026-12-20, `learn/03_backtest.ipynb`): 4 origins (130/143/156/169),
+weights [2,1,1,1]. wmean ma13 0.615 < naive 0.622 < ma4 0.652 < ma52 0.732 < snaive
+1.001. Learner's prediction (ma4) did not hold: ma4 wins 3 of 4 origins but scores
+0.826 at the January origin (carries the December spike forward). ma13 wins with
+zero first places (stable). ma52 and snaive lose on bias (growth: about -10..-16% and
+-26%); snaive also on noise (62.5% zero cells). Leakage test: all benchmarks clean;
+ma4_offbyone 0.539 and cheat 0.319 caught (both beat every honest model at that origin).
+
+Next: decide A/B/C for Lessons 4-11 (C recommended), then Lesson 12 (quantile).
+Schedule and format changed 2026-12-18, see CLAUDE.md "Schedule and session format".
 
 Earlier, still open: finish Lesson 2 in `learn/02_benchmarks.ipynb`: fill markdown cell 6 (did
 the prediction hold; which way ma4's bias goes and why; why snaive is worst) and add
