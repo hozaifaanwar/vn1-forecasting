@@ -48,6 +48,8 @@ The learner said they were studying irregularly, getting lost after gaps, and fe
 
 ## Current plan (2026-11-15)
 
+**Strategy check 2026-12-24 (D019):** niche unchanged, no new project or course. Added: optional foundation-model benchmark after Lesson 12; SQL basics during VN2; client discovery once the forecast audit exists (free audit for 20–30 min of their time, own network first, ~1 conversation per 2 weeks); strategy review once a quarter (next late March 2027).
+
 1. `learn/` course, shortened: Lesson 0 metric (done) → 1 data + EDA (done) → 2 benchmark ladder (done, write-up open) → 3 backtest and leakage → 12 quantile forecast. **Safety stock and order quantity move to VN2 (Phase 2), decided 2026-12-05:** VN1 has no inventory data (no stock, lead time or cost), so a policy can be computed there but never scored; VN2 is expected to have that data (verify when it is downloaded). Lesson 12 may show the quantile → safety-stock link as a concept only. Lessons 4–11 (AMSI, Theta, LightGBM, Tweedie, dormancy, ensemble, pipeline, ablation) are paused and learned just-in-time during VN2.
 2. Skills from VN1 lessons, built with the skeptical protocol above: `forecast-eval`, `demand-data-health`, then `agent-design` (SupChains Way) and `inventory-policy` (Inventory Optimization book + VN2 winners' webinar).
 3. **VN2 blind attempt:** open only the competition data, rules and scoring code. Keep the VN2 winners' webinar, leaderboard and winners' files sealed until our attempt is pre-registered, frozen and committed. VN1 lessons are fair to use (they were public before VN2). Claude may carry VN2 knowledge from training; flag any idea that looks VN2-specific and disclose it in the report.
