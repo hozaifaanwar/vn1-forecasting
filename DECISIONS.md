@@ -301,3 +301,20 @@ Chosen on folds (inside the script): LightGBM 300 rounds; weights LightGBM 0.685
 Post-processing on Phase 2: 3 seeds +0.001 (noise); ensemble weights −0.0002 alone; dormancy alone on LightGBM +0.002; **ensemble + dormancy together −0.009** (the naive weight lifts the level by +0.5% and dormancy removes volume from dead series; they offset).
 
 **Readings.** Tweedie is the one dominant ingredient. The Jan 2023 fold disagrees in sign with Phase 2 on four of eight items (Tweedie, trimming, last-year, zero/recency), so one season-matched fold is not enough to rank ingredients; the deltas do not add up (overlap between features). Deltas below ~0.005 are inside seed noise.
+
+## D019 — Strategy check after the AI-orchestration podcast and market research: niche unchanged, four small plan changes
+
+**Date:** 2026-12-24. Inputs: a podcast transcript on "AI orchestration" (SCALE framework), a web search on forward deployed engineering and AI in supply chain (Lightcast, Gartner, DSJ Global, WEF), and a second AI's report reaching the same conclusion.
+
+**Decision.** Keep the niche (AI applied to supply chain decisions) and the Phase 1–4 order. Do not open a "VN3" or any new course; the AI planning assistant is Phase 3 + DemandPilot. Four changes:
+
+1. **Foundation-model benchmark (optional, ~2 h, after Lesson 12):** run a pretrained time-series model (e.g. Chronos) through our backtest and leakage test against the benchmark ladder. Vendor benchmarks are 🟡 until tested on our data.
+2. **SQL basics during VN2,** only as far as the data needs.
+3. **Client discovery starts when there is something to offer:** once `forecast-eval` and a one-page forecast-audit report exist (end of Phase 1). Offer a free forecast audit on the person's own data in exchange for 20–30 min about how they plan; start with the learner's own network, about one conversation every two weeks. Goal is learning what data and pain real businesses have, which shapes VN2/DemandPilot, not selling a full solution.
+4. **Strategy review once a quarter** (next: late March 2027), not after every new video or model.
+
+**Why.** All three views agreed: domain + evaluation is the moat, implementation skills (SQL, APIs, tool calling, deployment) are learned in sequence, and the main risk is rebuilding the roadmap repeatedly. The learner objected that clients won't talk without a solution; resolved by tying discovery to the forecast audit (a small, complete offer) instead of waiting for VN2.
+
+**Evidence labels.** FDE growth (Lightcast counts) 🟡; Gartner +387% AI-skill supply chain roles 🟡 (press release, not re-derived); "55% of leaders expect fewer entry-level hires" 🟡; podcast income claims 🔴.
+
+**Revisit if:** the quarterly review, a paying client, or VN2 data shows a different need.
