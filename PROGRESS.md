@@ -567,7 +567,9 @@ zero first places (stable). ma52 and snaive lose on bias (growth: about -10..-16
 -26%); snaive also on noise (62.5% zero cells). Leakage test: all benchmarks clean;
 ma4_offbyone 0.539 and cheat 0.319 caught (both beat every honest model at that origin).
 
-Next: decide A/B/C for Lessons 4-11 (C recommended), then Lesson 12 (quantile).
+Next: Lesson 6-7 LightGBM + Tweedie (option C chosen 2026-12-28, D021; ~5 h), using
+the Lesson 3 backtest with separate validation and test origins (D020). Then Lesson 12
+(quantile), which closes Phase 1.
 Schedule and format changed 2026-12-18, see CLAUDE.md "Schedule and session format".
 
 2026-12-28: D020 recorded (VN2 seal disclosure from Szabłowski's Day 1 slides; three

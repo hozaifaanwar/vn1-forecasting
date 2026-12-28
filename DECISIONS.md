@@ -335,3 +335,13 @@ Libraries: learn by writing our own numpy/pandas code (the slides take the same 
 **3. Private knowledge and local models.** This repo is public (checked 2026-12-28). Skills, private knowledge notes, eval sets and client material go in the learner's own private repo, not here; the VN1 learning notebooks and portfolio stay public. Write those layers model-agnostic (plain Markdown + Python) so another model can use them. Local open models: the PC (RTX 4070 SUPER 12 GB, 31 GB RAM) runs 7–14B quantized LLMs. The first local Hugging Face model is the D019 forecasting foundation-model benchmark (e.g. Chronos), not an LLM. A local LLM is tested only after the AI track has tool calling and an eval set, scored on the same cases as Claude. Small open LLMs are weaker at multi-step reasoning and tool calling 🟡 (general view, not tested on our cases).
 
 **Revisit if:** our VN2 attempt is frozen (then the course and paper are open to read), a client requires on-premise data handling, or our eval set shows a local model is good enough for a task.
+
+## D021 — Lessons 4–11: option C (LightGBM + Tweedie now, the rest in VN2)
+
+**Date:** 2026-12-28. The learner chose option C.
+
+**Decision.** Learn LightGBM with Tweedie loss inside VN1 now (about +5 h), then Lesson 12 (quantile), which closes Phase 1. AMSI, Theta, dormancy, ensemble, pipeline and ablation stay paused and are learned just-in-time during VN2.
+
+**Why.** D018: Tweedie is the one dominant ingredient (+0.103 when removed on Phase 2), though the Jan 2023 fold disagreed in sign 🟡. An independent source (Szabłowski Day 1, D020) takes global boosted trees as the practical main direction; the VN1 winning solution also used LightGBM. LightGBM can also produce quantiles, which links to Lesson 12 and VN2. Option A would start VN2 with no ML model; option B (+12–15 h) risks a long gap.
+
+**Revisit if:** the LightGBM lesson takes much longer than ~5 h, or VN2 data needs a different model family.
