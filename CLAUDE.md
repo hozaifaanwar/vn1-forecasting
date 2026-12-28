@@ -8,7 +8,7 @@ At the start of every session, before doing anything else, read these three file
 
 These three files are the project's memory. Do not re-derive facts they already contain by re-reading notebooks or re-running analysis — trust them unless the repo's current code/data output contradicts them, per CONTEXT.md's verification rule.
 
-End every working session by updating PROGRESS.md per its own "Session-end rule."
+End every working session by updating PROGRESS.md per its own "Session-end rule." That rule includes adding the session's learning to the private knowledge base `D:\agent-knowledge` (concept notes, eval cases, index; its README has the loop and rules). Skills, private notes and client material live there, not in this public repo (D020).
 
 ## Working with the learner (portable preferences)
 
