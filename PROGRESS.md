@@ -570,6 +570,12 @@ ma4_offbyone 0.539 and cheat 0.319 caught (both beat every honest model at that 
 Next: decide A/B/C for Lessons 4-11 (C recommended), then Lesson 12 (quantile).
 Schedule and format changed 2026-12-18, see CLAUDE.md "Schedule and session format".
 
+2026-12-28: D020 recorded (VN2 seal disclosure from Szabłowski's Day 1 slides; three
+`forecast-eval` changes: validation vs test origins, long backtest table, MASE; private
+knowledge in a private repo; first local model = Chronos benchmark). Job postings are
+logged in `career/job-signals.md`. Still open proposals: `learn/OBJECTIVES.md` and the
+side-by-side AI track (A1-A7, one slot a week), not yet agreed.
+
 Earlier, still open: finish Lesson 2 in `learn/02_benchmarks.ipynb`: fill markdown cell 6 (did
 the prediction hold; which way ma4's bias goes and why; why snaive is worst) and add
 the "because ..." line to the prediction cell, marked "(reason added after seeing

@@ -318,3 +318,20 @@ Post-processing on Phase 2: 3 seeds +0.001 (noise); ensemble weights −0.0002 a
 **Evidence labels.** FDE growth (Lightcast counts) 🟡; Gartner +387% AI-skill supply chain roles 🟡 (press release, not re-derived); "55% of leaders expect fewer entry-level hires" 🟡; podcast income claims 🔴.
 
 **Revisit if:** the quarterly review, a paying client, or VN2 data shows a different need.
+
+## D020 — VN2 seal disclosure (Szabłowski slides), three forecast-eval changes, private knowledge and local models
+
+**Date:** 2026-12-28. Input: Day 1 slides (71 pages) of a paid Maven course, "Forecasting Systems: Scale, Shift, Trust" by Bartosz Szabłowski (VN2 winner), shared publicly by the author. The learner is not enrolled.
+
+**1. VN2 seal disclosure.** Page 10 states the author's VN2 winning approach in one line: a global multi-horizon CatBoost model with a cost-aware ordering policy, scored on inventory cost. This was seen by accident on 2026-12-28, before our VN2 attempt is pre-registered. It must be disclosed in the VN2 report. Rule from now on: material from this course (or the author's VN2 paper) that describes his VN2 solution is read only after our VN2 attempt is frozen and committed; the general forecasting parts (backtest, baselines, ETS/ARIMA, global models, quantiles) are fair to use. Not enrolling now, for the same reason; revisit after the VN2 freeze if the price and live-session times fit.
+
+**2. Three changes to `forecast-eval`** (cross-checked against an independent, non-Vandeput source; the slides cite Hyndman, Tashman, Bergmeir and Gneiting):
+- Keep validation origins (used to choose a model) separate from test origins (only reported). Lesson 3 chose ma13 on the same four origins it reported; harmless for benchmarks, optimistic once models are tuned. 🟡
+- Output one long table: one row = series × origin × horizon × model, with actual and forecast. Report by portfolio, by horizon and by segment from that table. 🟡
+- Add MASE next to the VN1 metric, WAPE and bias. 🟡
+
+Libraries: learn by writing our own numpy/pandas code (the slides take the same "no framework lock-in" stance); use `statsforecast` for ETS/ARIMA/Croston when Lessons 4–5 resume, after checking it reproduces our own benchmark scores. sktime/Darts not needed now.
+
+**3. Private knowledge and local models.** This repo is public (checked 2026-12-28). Skills, private knowledge notes, eval sets and client material go in the learner's own private repo, not here; the VN1 learning notebooks and portfolio stay public. Write those layers model-agnostic (plain Markdown + Python) so another model can use them. Local open models: the PC (RTX 4070 SUPER 12 GB, 31 GB RAM) runs 7–14B quantized LLMs. The first local Hugging Face model is the D019 forecasting foundation-model benchmark (e.g. Chronos), not an LLM. A local LLM is tested only after the AI track has tool calling and an eval set, scored on the same cases as Claude. Small open LLMs are weaker at multi-step reasoning and tool calling 🟡 (general view, not tested on our cases).
+
+**Revisit if:** our VN2 attempt is frozen (then the course and paper are open to read), a client requires on-premise data handling, or our eval set shows a local model is good enough for a task.
