@@ -567,9 +567,20 @@ zero first places (stable). ma52 and snaive lose on bias (growth: about -10..-16
 -26%); snaive also on noise (62.5% zero cells). Leakage test: all benchmarks clean;
 ma4_offbyone 0.539 and cheat 0.319 caught (both beat every honest model at that origin).
 
-Next: Lesson 6-7 LightGBM + Tweedie (option C chosen 2026-12-28, D021; ~5 h), using
-the Lesson 3 backtest with separate validation and test origins (D020). Then Lesson 12
-(quantile), which closes Phase 1.
+Lesson 6-7 DONE (2026-12-29, `learn/04_lightgbm.ipynb`, option C / D021): global
+LightGBM, 10 features (lag1-4, ma4/13/52, zero13, since_sale, ly13), training origins
+every 4th week from week 60 to o-H, target = mean of the next 13 weeks, flat forecast,
+fixed params (300 trees, lr 0.05, 31 leaves; nothing tuned). Same 4 origins, wmean:
+lgb_tweedie 0.560 (3 wins) < ma13+naive 0.587 (equal-weight average, learner's idea) <
+lgb_l2 0.594 < ma13 0.615. Tweedie beats L2 at 3 of 4 origins (Jan -0.048, Apr -0.046,
+Jul -0.040; Oct +0.009). January decides the ranking (largest gap, double weight); all
+models over-forecast there (+7..+10%), learner: December sales carried into January.
+Leakage test clean. Prediction was not written before running (noted in Step 7).
+Caveat (D020): the 4 origins were also used to look at three ensemble variants, so
+they are no longer a clean test; a later untouched test is needed for any claim.
+
+Next: Lesson 12 (quantile forecast: LightGBM quantile objective, pinball loss,
+coverage + width), which closes Phase 1. Then the optional Chronos benchmark (D019).
 Schedule and format changed 2026-12-18, see CLAUDE.md "Schedule and session format".
 
 2026-12-28: D020 recorded (VN2 seal disclosure from Szabłowski's Day 1 slides; three
