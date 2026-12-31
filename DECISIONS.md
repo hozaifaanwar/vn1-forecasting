@@ -345,3 +345,22 @@ Libraries: learn by writing our own numpy/pandas code (the slides take the same 
 **Why.** D018: Tweedie is the one dominant ingredient (+0.103 when removed on Phase 2), though the Jan 2023 fold disagreed in sign 🟡. An independent source (Szabłowski Day 1, D020) takes global boosted trees as the practical main direction; the VN1 winning solution also used LightGBM. LightGBM can also produce quantiles, which links to Lesson 12 and VN2. Option A would start VN2 with no ML model; option B (+12–15 h) risks a long gap.
 
 **Revisit if:** the LightGBM lesson takes much longer than ~5 h, or VN2 data needs a different model family.
+
+## D022 — AI track side by side, one slot a week, from Ed Donner's courses (selected parts)
+
+**Date:** 2026-12-31. The learner agreed; they own all of Ed Donner's Udemy courses.
+
+**Decision.** After Lesson 12 (Phase 1 close), one slot a week goes to an AI track that runs next to VN2; all other slots stay on VN2. Order (objective → proof):
+- A1 LLM API (system prompt, tokens, cost) → a script that explains a backtest table in plain English.
+- A2 structured output → messy sales email/CSV into a clean table.
+- A3 tool calling → the LLM answers "best model for SKU X?" by calling our backtest.
+- A4 agent loop + human-in-the-loop → audit agent drafts a one-page report, the learner approves.
+- A5 evals → 20 cases, pass rate, where it hallucinates (built by us in `D:\agent-knowledge\evals`).
+- A6 RAG → answers from our own notes with citations.
+- A7 MCP → our engine exposed as a tool.
+
+Source: Core Track first (A1–A3, A6, the open-source/Hugging Face part for the local-LLM test in D020), then Agentic Track (A4, one framework or none, A7). Skip QLoRA/fine-tuning (D020), extra agent frameworks, and the MLOps Track until Phase 4. On the day the track starts, the learner sends the course curriculum and Claude picks the exact sections (the curriculum was taken from web listings, not verified). Each step ends with something working on our project and a note + eval case in `agent-knowledge`.
+
+**Why.** Job signals (Glacis) ask for LLM agents, JSON and APIs; the courses are already paid for; one slot a week keeps VN2 the priority. Domain + evaluation stays the moat (D019).
+
+**Revisit if:** VN2 falls behind, or the quarterly review (late March 2027) shows a different need.

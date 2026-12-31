@@ -581,13 +581,15 @@ they are no longer a clean test; a later untouched test is needed for any claim.
 
 Next: Lesson 12 (quantile forecast: LightGBM quantile objective, pinball loss,
 coverage + width), which closes Phase 1. Then the optional Chronos benchmark (D019).
+After Lesson 12: AI track one slot a week next to VN2 (D022), starting with Ed
+Donner's Core Track; ask the learner for the curriculum to pick sections.
 Schedule and format changed 2026-12-18, see CLAUDE.md "Schedule and session format".
 
 2026-12-28: D020 recorded (VN2 seal disclosure from Szabłowski's Day 1 slides; three
 `forecast-eval` changes: validation vs test origins, long backtest table, MASE; private
 knowledge in a private repo; first local model = Chronos benchmark). Job postings are
-logged in `career/job-signals.md`. Still open proposals: `learn/OBJECTIVES.md` and the
-side-by-side AI track (A1-A7, one slot a week), not yet agreed.
+logged in `career/job-signals.md`. Still open proposal: `learn/OBJECTIVES.md`. AI track
+agreed 2026-12-31 (D022).
 
 Earlier, still open: finish Lesson 2 in `learn/02_benchmarks.ipynb`: fill markdown cell 6 (did
 the prediction hold; which way ma4's bias goes and why; why snaive is worst) and add
