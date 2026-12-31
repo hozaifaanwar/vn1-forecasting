@@ -608,5 +608,5 @@ End every session by updating this file: what got done, the latest score,
 and the exact single next action. Then add what was learned to the private
 knowledge base `D:\agent-knowledge` (separate local git repo, never pushed to a
 public remote): 1-3 concept notes from `TEMPLATE.md` (claim, source, evidence label,
-our numbers), 1-2 eval cases in `evals/cases.md`, update `INDEX.md`, commit there, and `git push local-backup --all`
-(bare copy on E:, the internal disk).
+our numbers), 1-2 eval cases in `evals/cases.md`, update `INDEX.md`, commit there, then `git push origin` (private GitHub) and
+`git push local-backup --all` (bare copy on E:, the internal disk).
